@@ -16,6 +16,7 @@ import {
 import clsx from "clsx";
 import { trpc } from "@/utils/trpc";
 import { useSession } from "next-auth/react";
+import Link from "next/link";
 
 export function MessageItem({
     message,
@@ -24,6 +25,7 @@ export function MessageItem({
 }) {
     const [isEditing, setIsEditing] = useState(false);
 
+    const dmUrl = `/dm/${message.author_id}`;
     const date = new Date(message.timestamp).toLocaleString(undefined, {
         dateStyle: "short",
         timeStyle: "short",
@@ -42,13 +44,18 @@ export function MessageItem({
                     "dark:shadow-none dark:bg-dark-800"
                 )}
             >
-                <Avatar
-                    src={message.author.image}
-                    fallback={message.author.name!!}
-                />
+                <Link href={dmUrl} className="h-fit">
+                    <Avatar
+                        src={message.author.image}
+                        fallback={message.author.name!!}
+                    />
+                </Link>
+
                 <div className="flex-1 flex flex-col">
                     <div className="flex flex-row items-center">
-                        <p className="font-semibold">{message.author.name}</p>
+                        <Link href={dmUrl} className="font-semibold">
+                            {message.author.name}
+                        </Link>
                         <p className="text-xs sm:text-xs text-accent-800 dark:text-accent-600 ml-auto sm:ml-2">
                             {date}
                         </p>

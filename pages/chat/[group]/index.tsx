@@ -104,10 +104,24 @@ const GroupChat: NextPageWithLayout = () => {
                     </div>
                 ))}
             </div>
-            <Sendbar group={group} />
+            <GroupSendbar />
         </>
     );
 };
+
+function GroupSendbar() {
+    const { groupId } = getQuery(useRouter());
+    const sendMutation = trpc.chat.send.useMutation();
+
+    return (
+        <Sendbar
+            isLoading={sendMutation.isLoading}
+            onSend={({ content }) =>
+                sendMutation.mutateAsync({ message: content, groupId })
+            }
+        />
+    );
+}
 
 function Welcome() {
     return (
