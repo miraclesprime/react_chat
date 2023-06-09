@@ -1,10 +1,20 @@
 {
-    "schema": "https://json.schemastore.org/tsconfig",
+    "$schema": "https://json.schemastore.org/tsconfig",
+    "display": "Next.js",
     "extends": "./tsconfig-base.json",
     "compilerOptions": {
-        "target": "es5",
+        "plugins": [{ "name": "next" }],
+        "allowJs": true,
+        "declaration": false,
+        "declarationMap": false,
+        "incremental": true,
+        "jsx": "preserve",
         "lib": ["dom", "dom.iterable", "esnext"],
-        "jsx": "preserve"
+        "module": "esnext",
+        "noEmit": true,
+        "resolveJsonModule": true,
+        "strict": true,
+        "target": "es5"
     },
     "exclude": ["node_modules"]
 }
